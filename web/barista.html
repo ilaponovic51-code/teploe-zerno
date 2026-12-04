@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказы бариста · Теплое зерно</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cart.css">
+  <script defer src="barista.js"></script>
+</head>
+<body>
+  <main class="wrap staff-page">
+    <a class="brand" href="./#menu">Теплое зерно</a>
+    <h1>Заказы бариста</h1>
+    <p>Демонстрационная очередь самовывоза.</p>
+    <form id="staff-login">
+      <label class="checkout-control">Код доступа<input name="key" type="password" required></label>
+      <button class="button button-dark">Открыть заказы</button>
+    </form>
+    <button class="button button-dark" id="staff-logout" type="button" hidden>Выйти</button>
+    <p id="staff-feedback" role="status"></p>
+    <section id="staff-orders" aria-label="Активные заказы"></section>
+  </main>
+</body>
+</html>

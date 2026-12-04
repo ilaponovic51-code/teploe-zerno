@@ -1,0 +1,81 @@
+/* Заставка. Путь к видео и обложке указан в index.html. */
+.welcome { background: #2d101a; }
+.welcome-film, .welcome-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.welcome-film { overflow: hidden; pointer-events: none; }
+.welcome-film video { display: block; object-fit: cover; object-position: center; }
+.welcome-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #1d0c16ea, #1d0c16a8 36%, #1d0c161a 72%),
+    linear-gradient(0deg, #1d0c1678, transparent 42%);
+}
+.welcome-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(1320px, calc(100% - 96px));
+  min-width: 0;
+  padding-block: 30px;
+}
+.welcome-content { max-width: 620px; }
+.welcome-mark { margin: 0 0 22px; width: 46px; height: 46px; border: 1px solid #f8e7d994; background: #571e2cb5; }
+.welcome h1 {
+  color: #ecd0ba;
+  font-size: clamp(1.55rem, 3.2vw, 3rem);
+  text-wrap: balance;
+  text-shadow: 0 3px 24px #14080b88;
+}
+.welcome h1 span {
+  display: block;
+  margin-top: 12px;
+  color: var(--paper);
+  font-size: clamp(2.4rem, 5.4vw, 5.4rem);
+}
+.welcome .button { margin-top: 29px; min-height: 50px; padding-inline: 24px; }
+.welcome .button:focus-visible, .welcome-playback:focus-visible { outline-color: #fff4dd; }
+.welcome-playback {
+  position: absolute;
+  z-index: 2;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #f7e3d1a8;
+  border-radius: 4px;
+  color: var(--paper);
+  background: #2d101abf;
+  font-size: .88rem;
+  transition: background-color .2s, transform .2s;
+}
+.welcome-playback:hover { background: #572b3a; }
+.welcome-playback:active { transform: scale(.97); }
+@media (max-width: 740px) {
+  .welcome[open] { place-items: end center; }
+  .welcome-layout {
+    justify-content: center;
+    width: calc(100% - 38px);
+    padding-block: 20px max(90px, calc(env(safe-area-inset-bottom) + 75px));
+  }
+  .welcome-film::after {
+    background: linear-gradient(0deg, #1d0c16f5, #1d0c16c2 24%, #1d0c1624 64%, #1d0c1640);
+  }
+  .welcome-film video { object-position: 60% center; }
+  .welcome-content { text-align: center; }
+  .welcome-mark { margin: 0 auto 13px; width: 37px; height: 37px; }
+  .welcome h1 span { margin-top: 8px; font-size: clamp(2.03rem, 8vw, 3.9rem); }
+  .welcome .button { margin-top: 19px; }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .welcome[open] { place-items: center; }
+  .welcome-layout { justify-content: start; width: calc(100% - 70px); padding-block: 12px; }
+  .welcome-content { text-align: left; }
+  .welcome-film::after { background: linear-gradient(90deg, #1d0c16ed, #1d0c161f 74%); }
+  .welcome-mark { margin-inline: 0; }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Демонстрационный сайт кофейни «Теплое зерно». Посмотрите меню и подберите кофе по вкусу.">
+<title>Теплое зерно</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="cart.css">
+<script src="cafe-data.js" defer></script>
+<script src="order-options.js" defer></script>
+<script src="cafe-account.js" defer></script>
+<script src="cart.js" defer></script>
+<script src="app.js" defer></script>
+<script src="ambient.js" defer></script>
+</head>
+<body>
+<canvas class="ambient-sparks" aria-hidden="true"></canvas>
+<dialog class="welcome" id="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-film" aria-hidden="true">
+    <video id="welcome-video" muted playsinline preload="none"
+      poster="media/welcome-coffee.jpg" data-src="media/welcome-coffee.mp4"></video>
+  </div>
+  <div class="welcome-layout">
+    <div class="welcome-content">
+      <span class="brand-mark welcome-mark" aria-hidden="true"><i></i></span>
+      <h1 id="welcome-title">Добро пожаловать<span id="welcome-name"></span></h1>
+      <button class="button button-light" id="welcome-enter" type="button" autofocus>Перейти на сайт</button>
+    </div>
+  </div>
+  <button class="welcome-playback" id="welcome-playback" type="button" hidden>Пауза</button>
+</dialog>
+<a class="skip" href="#main">К содержанию</a>
+<header class="bar" id="top">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><span data-cafe-name>Теплое зерно</span></a>
+    <nav aria-label="Основное меню"><a href="#menu">Меню</a><a href="#picker">Подобрать кофе</a><a href="#about">О нас</a><a href="#visit">Как добраться</a></nav>
+    <button id="cart-open" class="cart-open-button" type="button" aria-controls="cart">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4h2l2.2 11h11.4l2-7.5H6.2M9 20h.01M17 20h.01" />
+        <circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>
+      </svg>
+      Корзина <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="kicker" id="location-label">Кофейня в Пскове</p>
+      <h1 id="hero-title">Теплое зерно</h1>
+      <p class="hero-intro" id="hero-description">Свежесваренный кофе, тёплые круассаны и время выдохнуть.</p>
+      <div class="hero-actions">
+        <a class="button button-light hero-order" href="#menu">Заказать</a>
+        <a class="button button-outline" href="#visit">Как добраться</a>
+      </div>
+      <p class="hero-hours"><span class="clock" aria-hidden="true"></span><span id="hero-hours"></span></p>
+      <aside class="hero-contact" id="hero-contact" aria-label="Связь по созданию сайта" hidden></aside>
+    </div>
+    <div class="hero-photo">
+      <img id="hero-image" width="1200" height="900" fetchpriority="high" alt="">
+      <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+  <section class="menu-section wrap" id="menu" aria-labelledby="menu-title">
+    <div class="menu-heading">
+      <div><p class="kicker">Напитки и еда</p><h2 id="menu-title">Меню</h2></div>
+      <p class="seasonal"><span>Сезонный напиток</span><strong id="seasonal-name"></strong></p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Категории меню"></div>
+    <div class="menu-grid" id="menu-items"></div>
+    <p class="sr-only" role="status" id="menu-status"></p>
+  </section>
+  <section class="picker-section wrap" id="picker" aria-labelledby="picker-title">
+    <div>
+      <p class="kicker">Подбор напитка</p>
+      <h2 id="picker-title">Какой кофе<br>хочется сегодня?</h2>
+      <p>Выбери вкус, и мы предложим напитки из меню.</p>
+      <div class="preferences" id="preferences" role="group" aria-label="Предпочтение по вкусу"></div>
+    </div>
+    <div class="recommendations" id="recommendations" aria-live="polite"></div>
+  </section>
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div class="about-heading">
+      <h2 id="about-title">Почему именно мы</h2>
+      <p>Мы хотим, чтобы тебе было легко выбрать кофе по вкусу и захотелось вернуться за следующей чашкой.</p>
+    </div>
+    <div class="about-details">
+      <article>
+        <h3>Продукты, которые мы выбираем сами</h3>
+        <p>Отбираем зерно по вкусу и аромату, используем свежее молоко и подбираем десерты, которые хорошо сочетаются с кофе.</p>
+      </article>
+      <article>
+        <h3>За стойкой бариста с опытом</h3>
+        <p>Наши бариста настраивают помол под зерно и следят за приготовлением каждой чашки. Подскажут, какой напиток выбрать, если хочется покрепче, помягче или без кофеина.</p>
+      </article>
+      <article>
+        <h3>Понятное меню</h3>
+        <p>Цены, объём и основные ингредиенты указаны в меню. Если важно уточнить состав напитка или десерта, спроси бариста перед заказом.</p>
+      </article>
+    </div>
+  </section>
+  <section class="visit wrap" id="visit" aria-labelledby="visit-title">
+    <div>
+      <p class="kicker">Где мы</p>
+      <h2 id="visit-title">Как добраться</h2>
+      <p id="address"></p>
+      <p id="visit-hours"></p>
+    </div>
+    <div class="visit-actions">
+      <a class="button button-dark" id="directions" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+      <a class="phone" id="phone" hidden></a>
+      <a class="visit-qr" href="#menu"><img src="images/menu-qr.png" alt="" width="96" height="96" loading="lazy">Меню по QR-коду</a>
+      <small id="location-note">На карте показан пример места в Пскове.</small>
+    </div>
+  </section>
+  <section class="wrap site-contact" aria-labelledby="site-contact-title">
+    <div class="site-contact-card">
+      <h2 id="site-contact-title">Хочешь такой же сайт? Пиши</h2>
+      <ul class="site-contact-links">
+        <li><a href="https://discord.com/users/1153360236061671524">Discord · ketdave56</a></li>
+        <li><a href="https://t.me/FOV95HIT">Telegram</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><span data-cafe-name>Теплое зерно</span></a>
+  <span id="demo-notice">Демонстрационный проект</span>
+</footer>
+<dialog id="cart" class="cart-panel" aria-labelledby="cart-title">
+  <div class="cart-layout">
+    <header class="cart-head">
+      <h2 id="cart-title">Корзина</h2>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Закрыть корзину" autofocus>×</button>
+    </header>
+    <section class="cart-mode" id="cart-mode" aria-labelledby="cart-mode-title" hidden>
+      <h3 id="cart-mode-title" tabindex="-1">С собой или здесь?</h3>
+      <div class="cart-mode-options">
+        <button type="button" class="cart-mode-option" data-order-mode="takeaway">
+          <span class="cart-mode-icon cart-mode-bag" aria-hidden="true"></span>
+          <strong>С собой</strong>
+          <span>Заберу заказ навынос</span>
+        </button>
+        <button type="button" class="cart-mode-option" data-order-mode="dine-in">
+          <span class="cart-mode-icon cart-mode-cup" aria-hidden="true"></span>
+          <strong>Здесь</strong>
+          <span>Останусь в кофейне</span>
+        </button>
+      </div>
+    </section>
+    <div class="cart-body" id="cart-body">
+      <button type="button" class="cart-clear cart-edit-mode" id="cart-edit-mode">Изменить формат заказа</button>
+      <details class="cafe-account">
+        <summary id="account-summary">Вход по телефону и бонусы</summary>
+        <div id="account-guest">
+          <p>Пробный вход. Используй тестовый номер от +70000000000 до +70000000099 и код 246810.</p>
+          <form id="account-form">
+            <label class="checkout-control">Тестовый номер<input name="phone" type="tel" placeholder="+70000000000" required></label>
+            <label class="checkout-control">Тестовый код<input name="code" inputmode="numeric" maxlength="6" required></label>
+            <button type="submit" class="button button-dark">Войти или зарегистрироваться</button>
+          </form>
+        </div>
+        <div id="account-member" hidden>
+          <p id="account-balance"></p>
+          <button type="button" class="cart-clear" id="account-logout">Выйти</button>
+        </div>
+        <p class="cart-note">1 балл за каждые 10 ₽. Баллы появятся, когда бариста выдаст заказ.</p>
+        <p id="account-feedback" role="status"></p>
+      </details>
+      <div id="cart-empty" class="cart-empty">
+        <p>Корзина пока пуста.</p>
+        <button id="cart-back" type="button" class="button button-dark">Вернуться на сайт</button>
+      </div>
+      <button type="button" class="cart-clear" id="cart-last-order" hidden>Проверить последний заказ</button>
+      <p class="cart-note" id="cart-tracking-feedback" role="status"></p>
+      <ul id="cart-items" class="cart-items" hidden></ul>
+      <button type="button" id="cart-clear" class="cart-clear" hidden>Очистить корзину</button>
+      <section id="cart-receipt" class="cart-receipt" aria-labelledby="cart-receipt-title" hidden>
+        <h3 id="cart-receipt-title" tabindex="-1">Заказ сохранён</h3>
+        <p><strong id="cart-order-number"></strong></p>
+        <p>Сумма <strong id="cart-order-total"></strong></p>
+        <p id="cart-order-pickup"></p>
+        <p id="cart-order-status" role="status"></p>
+        <a id="cart-order-track" href="./#checkout">Ссылка для отслеживания</a>
+        <p class="cart-note">Это демонстрационный заказ. Оплата и приготовление не выполняются.</p>
+        <button id="cart-new-order" type="button" class="button button-dark">Продолжить покупки</button>
+      </section>
+    </div>
+    <section id="cart-summary" class="cart-summary" aria-label="Оформление заказа" hidden>
+      <p class="cart-total-row">Итого <strong id="cart-total">0 ₽</strong></p>
+      <label class="checkout-control" id="cart-pickup-field">Когда заберёшь заказ?
+        <select id="cart-pickup">
+          <option value="0">Как можно скорее</option>
+          <option value="15">Через 15 минут</option><option value="30">Через 30 минут</option>
+          <option value="45">Через 45 минут</option><option value="60">Через час</option>
+        </select>
+      </label>
+      <p class="cart-note">Демо-заказ без оплаты. Статус можно проверить после оформления.</p>
+      <p class="cart-message" id="cart-message" role="status"></p>
+      <button id="cart-submit" type="button" class="button button-dark">Оформить самовывоз</button>
+    </section>
+  </div>
+</dialog>
+<p id="cart-announcement" class="sr-only" role="status"></p>
+</body>
+</html>
