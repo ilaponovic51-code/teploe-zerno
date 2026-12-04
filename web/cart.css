@@ -47,11 +47,19 @@ body.cart-open { overflow: hidden; }
     border-color: #aa7980;
     box-shadow: 0 7px 15px #47231538, inset 0 1px #fff9f1;
   }
+  .cart-open-button:hover {
+    box-shadow: 0 7px 15px #47231538, inset 0 1px #fff9f1;
+  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cart-open-button:hover:not(:active),
   .card-order:enabled:hover:not(:active) { transform: translateY(-2px) scale(1.07); }
 }
-.cart-open-button, .cart-close, .cart-quantity-button {
+.cart-open-button {
+  transition: background-color .18s ease, border-color .18s ease,
+    box-shadow .22s ease, transform .22s cubic-bezier(.2, .75, .3, 1);
+}
+.cart-close, .cart-quantity-button {
   transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .cart-open-button:hover, .cart-close:hover, .cart-quantity-button:hover {
