@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796297228372,
+      "tag": "0000_cafe_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796297228373,
+      "tag": "0001_pickup_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796297228374,
+      "tag": "0002_order_mode",
+      "breakpoints": true
+    }
+  ]
+}
